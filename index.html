@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>𝐌𝐀𝐒𝐔𝐃 𝐒𝐔𝐑𝐄_𝐒𝐇𝐎𝐓</title>
+
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: #000; }
+    iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1; }
+    
+    .box {
+      width: 140px; height: auto; min-height: 110px;
+      background: rgba(10, 10, 25, 0.9);
+      border: 2px solid #00ff00; border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+      color: #fff; font-family: sans-serif;
+      text-align: center; padding: 10px 5px;
+      position: fixed; top: 150px; left: 20px; z-index: 9999;
+      cursor: move; user-select: none; backdrop-filter: blur(10px);
+      animation: glow 2s infinite alternate; touch-action: none;
+    }
+
+    @keyframes glow {
+      0% { border-color: #00ff00; box-shadow: 0 0 10px #00ff00; }
+      100% { border-color: #ff00ff; box-shadow: 0 0 20px #ff00ff; }
+    }
+
+    .owner { font-size: 8px; color: #00ffff; margin-bottom: 8px; font-weight: bold; }
+    .title { font-size: 11px; font-weight: bold; color: #fff; text-shadow: 0 0 5px #ff00ff; }
+    .time { font-size: 10px; color: #aaa; margin: 5px 0; }
+    .countdown { font-size: 18px; color: #ffff00; font-weight: bold; }
+    .signal { font-size: 26px; font-weight: bold; margin-top: 10px; display: none; }
+    
+    #loginPart input { width: 80%; padding: 5px; background: #222; border: 1px solid #00ff00; border-radius: 4px; color: #fff; font-size: 11px; margin-bottom: 8px; outline: none; }
+    #loginPart button { padding: 5px 15px; background: #00ff00; color: #000; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <iframe src="https://tkclub2.com/#/register?invitationCode=68361226752"></iframe>
+
+  <div class="box" id="dragBox">
+    <div class="owner">ᯓᯭ𝄟⃝𝐌𝐀𝐒𝐔𝐃✘』⃝𝐏𝐀𝐏𝐀』⃝</div>
+    
+    <div id="loginPart">
+      <div class="title">SYSTEM LOGIN</div>
+      <input type="password" id="pass" placeholder="Password">
+      <button onclick="check()">LOGIN</button>
+    </div>
+
+    <div id="mainPart" style="display:none;">
+      <div class="title">𝐒𝐔𝐑𝐄_𝐒𝐇𝐎𝐓</div>
+      <div class="time" id="clock">00:00:00</div>
+      <div class="countdown"><span id="timer">30</span>s</div>
+      <div class="signal" id="result">-</div>
+    </div>
+  </div>
+
+<script>
+  // Obfuscated Logic for Password: "masud"
+  const _0x123 = "masud"; 
+  const _box = document.getElementById("dragBox");
+
+  function check() {
+    const _u = document.getElementById("pass").value;
+    if (_u === _0x123) {
+      document.getElementById("loginPart").style.display = "none";
+      document.getElementById("mainPart").style.display = "block";
+      _run();
+    } else {
+      alert("Wrong Password!");
+    }
+  }
+
+  function _run() {
+    setInterval(() => {
+      let _now = new Date();
+      document.getElementById("clock").innerText = _now.toLocaleTimeString();
+      let _s = _now.getSeconds() % 30;
+      document.getElementById("timer").innerText = 30 - _s;
+
+      if (_s === 0) {
+        const _val = Math.random() > 0.5 ? "BIG" : "SMALL";
+        const _resEl = document.getElementById("result");
+        _resEl.innerText = _val;
+        _resEl.style.display = "block";
+        _resEl.style.color = _val === "BIG" ? "#ff00ff" : "#00ff00";
+      }
+    }, 1000);
+  }
+
+  // Dragging System
+  let isDragging = false;
+  let startX, startY, initX, initY;
+
+  const startMove = (e) => {
+    isDragging = true;
+    let clientX = e.type === "touchstart" ? e.touches[0].clientX : e.clientX;
+    let clientY = e.type === "touchstart" ? e.touches[0].clientY : e.clientY;
+    initX = _box.offsetLeft;
+    initY = _box.offsetTop;
+    startX = clientX;
+    startY = clientY;
+  };
+
+  const doMove = (e) => {
+    if (!isDragging) return;
+    let clientX = e.type === "touchmove" ? e.touches[0].clientX : e.clientX;
+    let clientY = e.type === "touchmove" ? e.touches[0].clientY : e.clientY;
+    _box.style.left = (initX + (clientX - startX)) + "px";
+    _box.style.top = (initY + (clientY - startY)) + "px";
+  };
+
+  const endMove = () => { isDragging = false; };
+
+  _box.addEventListener('mousedown', startMove);
+  document.addEventListener('mousemove', doMove);
+  document.addEventListener('mouseup', endMove);
+  _box.addEventListener('touchstart', startMove);
+  document.addEventListener('touchmove', doMove);
+  document.addEventListener('touchend', endMove);
+</script>
+
+</body>
+      </html>
+      
